@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Charmed Life</title>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #faf8f4; --fg: #26231f; --muted: #7a7266; --rule: #e4ded3;
+  --r1: #8a4b2a; --r2: #2f6a6a; --final: #6b4e8a;
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #17150f; --fg: #ece7dd; --muted: #a39a8a; --rule: #332f26;
+    --r1: #e0a077; --r2: #7cc4c0; --final: #c3a6e3;
+    --card: #1f1c15;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17150f; --fg: #ece7dd; --muted: #a39a8a; --rule: #332f26;
+  --r1: #e0a077; --r2: #7cc4c0; --final: #c3a6e3;
+  --card: #1f1c15;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: 1.0625rem; line-height: 1.65;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header { text-align: center; padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; margin: 0 0 .5rem; font-weight: 700; letter-spacing: .01em; }
+.subtitle { margin: 0; color: var(--muted); font-style: italic; font-size: 1.1rem; }
+.turn, .final { margin: 0 0 2rem; padding-left: 1rem; border-left: 3px solid var(--accent); }
+.r1 { --accent: var(--r1); }
+.r2 { --accent: var(--r2); }
+.final { --accent: var(--final); margin-top: 2.5rem; padding: 1.25rem 1.25rem 0.25rem; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; }
+h2 {
+  margin: 0 0 .5rem; color: var(--accent);
+  font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+p { margin: 0 0 1em; }
+em { font-style: italic; }
+strong { font-weight: 700; }
+@media (min-width: 600px) {
+  body { font-size: 1.125rem; }
+  main { padding-top: 3rem; }
+}
+.theme-toggle {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + .75rem); right: .75rem; z-index: 10;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem .85rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--card); color: var(--fg);
+  font: 600 .8rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--r2); outline-offset: 2px; }
+@media print {
+  .theme-toggle { display: none; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .final { background: none; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode"></button>
+<main>
+<header>
+<h1>A Charmed Life</h1>
+<p class="subtitle">Synopsis of a great bloke</p>
+</header>
+<section class="turn r1"><h2>Reader 1</h2>
+<p>Bob was born in the great city of Glasgow in 1941. His dad, Bob senior, was based in Shetland during the war and Bob decided to join us all whilst Alice was visiting him from St Helens.</p>
+<p>It wasn’t long before Bob and Alice returned to St Helens, where Bob spent his post-war childhood growing up in Sutton Manor. He attended Robins Lane primary school and left aged 14 to take up an apprenticeship at Foster’s Glass.</p>
+<p>In the 1950s the Houghton clan moved from Sutton Manor to Whalley Avenue and there he spent his teenage years, acquiring hobbies along the way including train spotting and building model boats and aeroplanes.</p>
+<p>Until one weekend evening when he came across an attractive young lady as he was posting letters on Hard Lane. This lady was none other than Irene Helsby. Irene was on the way home from a dance in all her dancing full swing / circle skirts that were worn back in the day.</p>
+<p>I’m sure many of you have heard this story before. Bob offers to walk Irene home, she accepts. He also asks her out on a date, Irene also accepts. Where shall we go on this night out asks Irene. We’ll go dancing says Bob. Well, the big night swings around and Bob turns up at 176 Hard Lane to pick up Irene all clad in her wide circle dancing skirts hoping for a night of music and dance but instead they proceeded to the Odeon!!! So poor Irene spends half the evening holding down her dancing skirts to see the screen at the pictures. Most might have called it quits after such an embarrassment, but Irene persisted with him and they begin dating.</p>
+<p>They were married in the mid-1960s and moved into their own home in Garswood.</p>
+<p>Our dads (the first 2 Houghton boys) arrive during this time, and we can share a little-known fact about Bob on the bringing up baby’s front. In his teen years and as the eldest in the household, he’d often help Alice with some of the bringing up duties for our Sheila, his little sister so he knew how to warm a bottle, do nappies, etc. He certainly was a hands-on dad helping Irene, the grandmas and our Peg bring up two perfect angels.</p>
+<p>In his early days of employment, we saw some of Bob’s strong work ethic traits taking hold. He worked hard to further himself, studying at night school post apprenticeship and working his way up the ranks at Fosters. He was also extremely curious and adventurous, and in the late 1960s he started to see jobs advertised in exotic locations overseas. Both his brothers, Alan and Roy, had fled St Helens in search of warmer and more exotic abodes and as there were lots of great overseas job offers in the Middle East and Africa working in mines or refineries popping up in The Reporter, he started to apply and accepts a 3-year contact to go to Mufulira Zambia and work in a copper mine.</p>
+<p>Bob often described this adventure as a ‘oh what have I done moment’? What am I doing in the middle of Africa, in the middle of nowhere with a young family? But they had the time of their lives. They made many lifelong friends in Zambia. Bob discovered barbequing and became adept at burning whatever he cooked for decades to follow – probably because he was too busy having a beer and a chat with whoever was visiting for the BBQ.</p>
+<p>Bob and Irene enjoyed Zambia so much they extended their stay for another year. And clearly, it wasn’t that bad for kids to grow up there as son number 3 was born in Zambia.</p>
+<p>You didn’t need much to get Bob to recount a Zambia tale or two. There were many so we can’t get through them all here but one of the classics was being chased by a one tusked elephant whilst on safari. And there’s the one about the dead snake paraded on the length of the bar at the local club for the evening, only for it to be alive and kicking the next morning!</p>
+</section>
+<section class="turn r2"><h2>Reader 2</h2>
+<p>After 4 years in Zambia, it was back to Garswood and a job at BOC just up the road on the Lancs. The family lasted 2 years back home before Bob got the sunshine and BBQ itch and was enticed back to Africa.</p>
+<p>The family were heading to the Orange Free State and a town named after a petroleum company – Sasolburg. There were some similarities with Zambia, warm weather and burning the meat on BBQs, and Bob progressed his career and made many great friends and business contacts. Indeed, it was Bob’s business reputation and contacts that got his next big move, which was in the city of Cape Town.</p>
+<p>Bob loved Cape Town, and it brought out his sea fairing ambitions. Bob had always liked boats and fancied himself as a bit of a seaman. So, he invested in a two-person boat which he would regularly go crayfishing in. Now you needed two people to manage this exercise so one of his sons would always be roped in whether they liked it or not, usually not! He had no idea how to fish but he sure thought he did. Much bigger boats would often come up alongside and tell him to fish nearer to shore, his boat was too small for the deeper waters. He didn’t listen (another Bob trait), and lucky Bob always managed to catch crayfish and get the boys back alive! Bob loved it, the boys hated the whole affair.</p>
+<p>After 10 years in South Africa, it was time to head back home to St Helens, in other words Irene said it’s time to go home.</p>
+<p>Bob had a couple of jobs before he joined GK Electrical where he again forged great friendships, many of whom have joined us today, a testament to his popularity.</p>
+<p>Kiln Lane was purchased and the tradition of burning the BBQ continues. There were many great get togethers there and the grandkids were always involved.</p>
+<p>Other memorable occasions was the famous 2000 New Year’s Eve party. The boys had essentially wanted a party for their friends. Bob, always up for a party was very keen. Irene less so but the party went ahead and all had a great night crammed into Kiln Lane. One of the funniest parts of the night was Bob trying to let off a big box of fireworks around midnight. It was literally a box with a fuse. You just had to light the fuse and run. He never ran so fast in his life, but fireworks did become a new year staple in later years for Bob and grandkids to enjoy.</p>
+<p>The time back in St Helens saw many great years for Bob and Irene. There were many trips abroad with friends, most memorably the multiple trips to Spain with Pauline and Major.</p>
+<p>Grandkids came along much to Bob’s delight and they all loved him. He always had time for them and they him.</p>
+<p>In the retirement years there was still travel abroad; road trips to Nottingham to see the grandkids and holidays to Spain as well as a couple of trips to Australia. Here he met the family dog, Billie the beagle. Bob was told repeatedly never to give the dog treats. But pretty much on day one, when nobody was looking there were bits of toast or crunchy nut cornflakes being passed under the table. Billie followed Bob everywhere with doughy dog eyes. But that stopped last Christmas when Bob and the family were in Adelaide for the festive season. Everyone got gifts, including Billie. These were opened and passed around for everyone to give Billie a treat. When it came to Bob’s turn, Dave turned to him and said, dad where is Billie’s treat, chewing away Bob said what treat? Billie never followed him around again.</p>
+<p>He gave us so many laughs over the years – without being a comedian – and so many great times and was always up for a bit of fun and a get together. He enjoyed many a pint in the Abbey or the Gerard and even in the last few years when he found it hard to walk, we got him there – nothing much would stop him.</p>
+<p>Bob lived a charmed life; he always followed his instincts, loved life to the max and loved his family and friends to the max. He was great to be around and thought highly of by his family, friends and work colleagues. He was always up for a bit of fun.</p>
+<p>He’ll be up there now enjoying a wine with Irene and then a whisky with his brother Roy, telling elaborate tall tales to all the family.</p>
+<p>Enjoy the other side Bob!</p>
+</section>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeToggle");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function current() {
+    var t = root.getAttribute("data-theme");
+    return t ? t : (mq.matches ? "dark" : "light");
+  }
+  function label() {
+    btn.textContent = current() === "dark" ? "☀︎ Light" : "☾ Dark";
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener("change", label);
+  label();
+})();
+</script>
+</body>
+</html>
